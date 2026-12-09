@@ -1,16 +1,20 @@
+
 import os
+import requests
 from dotenv import load_dotenv
-from requests import get
 
 load_dotenv()
 kalit = os.getenv("API_KEY")
 
 url = "https://api.openweathermap.org/data/2.5/weather"
-parametr = {"q": "Tashkent", "appid": kalit, "units": "metric"}
 
-request = get(url, params=parametr, timeout=10)
-print("Status", request.status_code)
 
-ob_havo = request.json()
+def get_weather(city):
+    parametr = {"q": f"{city}", "appid": kalit, "units": "metric"}
+    surov = requests.get(url=url, params=parametr, timeout=10)
+    data = surov.json()
+    print(f"{data["name"]} {data["main"]["temp"]} C")
+    print(f"Namlik: {data["main"]["humidity"]}")
+    print(f"Holati: {data["weather"][0]["description"]}")
 
-print(f"{ob_havo["weather"][0]["main"]} {ob_havo["weather"][0]["description"]} {ob_havo ["main"]["temp"]} daraja Toshkentda")
+get_weather("astana")
